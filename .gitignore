@@ -1,0 +1,10 @@
+# Temporary Git installation files
+.git_temp/
+
+# Editor files
+.vscode/
+
+# OS specific files
+Thumbs.db
+Desktop.ini
+.DS_Store
