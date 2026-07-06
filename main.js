@@ -63,28 +63,65 @@ function initActiveNav() {
   });
 }
 
-// ── Contact Form Handler ──
+// ── Contact Form Handler (Formspree AJAX) ──
 function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
     const orig = btn.textContent;
     btn.textContent = 'Sending...';
     btn.disabled = true;
 
-    setTimeout(() => {
-      btn.textContent = '✓ Message Sent!';
-      btn.style.background = '#2e7d32';
-      form.reset();
+    const action = form.getAttribute('action');
+
+    // Simulated fallback if default YOUR_FORM_ID placeholder is still present
+    if (!action || action.includes('YOUR_FORM_ID')) {
+      setTimeout(() => {
+        btn.textContent = '✓ Sent! (Simulated)';
+        btn.style.background = '#2e7d32';
+        form.reset();
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 2500);
+      }, 1200);
+      return;
+    }
+
+    try {
+      const response = await fetch(action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        btn.textContent = '✓ Message Sent!';
+        btn.style.background = '#2e7d32';
+        form.reset();
+      } else {
+        const data = await response.json();
+        btn.textContent = '✗ Error Sending';
+        btn.style.background = '#d32f2f';
+        console.error('Formspree Error:', data);
+      }
+    } catch (err) {
+      btn.textContent = '✗ Connection Error';
+      btn.style.background = '#d32f2f';
+      console.error('Submission Error:', err);
+    } finally {
       setTimeout(() => {
         btn.textContent = orig;
         btn.style.background = '';
         btn.disabled = false;
-      }, 2500);
-    }, 1200);
+      }, 3000);
+    }
   });
 }
 

@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services — SARN Technologies</title>
+    <meta name="description"
+        content="SARN Technologies — Risk Management, Compliance, GHG Accounting, EHS, Water Treatment, Digital Transformation." />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* ══════════════════════════════════════════
+       TABS SECTION
+    ══════════════════════════════════════════ */
+        .s-tabs-section {
+            padding: 96px 0;
+            background: #f4f7fc;
+        }
+
+        .s-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .s-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .s-header h2 {
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 800;
+            color: #0f1b35;
+            margin-bottom: 12px;
+        }
+
+        .s-header p {
+            color: #5a6a8a;
+            font-size: 1rem;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .s-tabs {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 40px rgba(15, 27, 53, .09);
+            min-height: 520px;
+        }
+
+        .s-tabs__list {
+            background: #0f1b35;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .s-tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 16px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
+            color: #6b84b8;
+            font-family: inherit;
+            font-size: 0.87rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+            width: 100%;
+        }
+
+        .s-tab-btn:hover {
+            background: rgba(255, 255, 255, .07);
+            color: #fff;
+        }
+
+        .s-tab-btn.active {
+            background: #1e7fe8;
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(30, 127, 232, .35);
+        }
+
+        .s-tab-btn__num {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: rgba(30, 127, 232, .8);
+            min-width: 20px;
+        }
+
+        .s-tab-btn.active .s-tab-btn__num {
+            color: rgba(255, 255, 255, .6);
+        }
+
+        .s-tab-btn__icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #1e7fe8;
+        }
+
+        .s-tab-btn.active .s-tab-btn__icon {
+            background: rgba(255, 255, 255, .18);
+            color: #fff;
+        }
+
+        .s-tab-btn__label {
+            flex: 1;
+            line-height: 1.3;
+        }
+
+        .s-tab-btn__arrow {
+            opacity: 0;
+            transition: opacity .2s, transform .2s;
+            color: rgba(255, 255, 255, .5);
+        }
+
+        .s-tab-btn.active .s-tab-btn__arrow,
+        .s-tab-btn:hover .s-tab-btn__arrow {
+            opacity: 1;
+            transform: translateX(2px);
+        }
+
+        .s-tabs__panels {
+            padding: 52px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .s-panel {
+            display: none;
+        }
+
+        .s-panel.active {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            animation: panelIn .3s ease;
+        }
+
+        @keyframes panelIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .s-panel__top {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .s-panel__icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #1e7fe8 0%, #0a4fa8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .s-panel__num {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #1e7fe8;
+            margin-bottom: 4px;
+        }
+
+        .s-panel__title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #0f1b35;
+            line-height: 1.2;
+        }
+
+        .s-panel__desc {
+            font-size: 0.95rem;
+            color: #5a6a8a;
+            line-height: 1.75;
+            border-left: 3px solid #1e7fe8;
+            padding-left: 18px;
+        }
+
+        .s-panel__features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 24px;
+        }
+
+        .s-panel__feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.87rem;
+            color: #3a4f78;
+            font-weight: 500;
+        }
+
+        .s-panel__feature::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #1e7fe8;
+            flex-shrink: 0;
+        }
+
+        .s-panel__actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-top: 6px;
+        }
+
+        .s-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #1e7fe8, #0a4fa8);
+            color: #fff;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(30, 127, 232, .28);
+            transition: box-shadow .2s, opacity .2s;
+        }
+
+        .s-btn-primary:hover {
+            opacity: .9;
+            box-shadow: 0 8px 28px rgba(30, 127, 232, .42);
+        }
+
+        .s-btn-link {
+            font-size: 0.88rem;
+            color: #5a6a8a;
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color .2s;
+        }
+
+        .s-btn-link:hover {
+            color: #1e7fe8;
+        }
+
+        /* ══════════════════════════════════════════
+       WHY CHOOSE US SECTION
+    ══════════════════════════════════════════ */
+        .s-why {
+            background: #fff;
+            padding: 96px 0;
+        }
+
+        .s-why__header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .s-why__header h2 {
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 800;
+            color: #0f1b35;
+            margin-bottom: 12px;
+        }
+
+        .s-why__header p {
+            color: #5a6a8a;
+            font-size: 1rem;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .s-why__grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .s-why__card {
+            background: #f4f7fc;
+            border: 1px solid rgba(30, 127, 232, .1);
+            border-radius: 20px;
+            padding: 36px 32px;
+            display: flex;
+            gap: 22px;
+            align-items: flex-start;
+            transition: box-shadow .25s, transform .25s, border-color .25s;
+        }
+
+        .s-why__card:hover {
+            box-shadow: 0 12px 36px rgba(30, 127, 232, .11);
+            transform: translateY(-3px);
+            border-color: rgba(30, 127, 232, .28);
+        }
+
+        .s-why__card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1e7fe8, #0a4fa8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .s-why__card-body h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f1b35;
+            margin-bottom: 10px;
+        }
+
+        .s-why__card-body p {
+            font-size: 0.9rem;
+            color: #5a6a8a;
+            line-height: 1.7;
+        }
+
+        /* ══════════════════════════════════════════
+       STATS BAND
+    ══════════════════════════════════════════ */
+        .s-stats {
+            background: #0f1b35;
+            padding: 64px 0;
+        }
+
+        .s-stats__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .s-stats__item {
+            position: relative;
+        }
+
+        .s-stats__item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 15%;
+            bottom: 15%;
+            width: 1px;
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .s-stats__num {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .s-stats__num span {
+            color: #1e7fe8;
+        }
+
+        .s-stats__label {
+            font-size: 0.85rem;
+            color: #7a93c8;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+        @media (max-width: 900px) {
+            .s-tabs {
+                grid-template-columns: 230px 1fr;
+            }
+
+            .s-tabs__panels {
+                padding: 36px 28px;
+            }
+
+            .s-why__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .s-stats__inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .s-tabs {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .s-tabs__list {
+                flex-direction: row;
+                flex-wrap: wrap;
+                overflow-x: auto;
+                padding: 8px;
+            }
+
+            .s-tab-btn {
+                min-width: 140px;
+                padding: 10px 12px;
+                font-size: 0.82rem;
+            }
+
+            .s-tabs__panels {
+                padding: 28px 20px;
+            }
+
+            .s-panel__features {
+                grid-template-columns: 1fr;
+            }
+
+            .s-panel__title {
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .s-container {
+                padding: 0 16px;
+            }
+
+            .s-tabs__panels {
+                padding: 20px 16px;
+            }
+
+            .s-panel__actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .s-stats__inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .s-stats__item::after {
+                display: none;
+            }
+
+            .s-why__card {
+                flex-direction: column;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Navigation ── -->
+    <nav class="nav" id="main-nav">
+        <div class="container nav__inner">
+            <a href="index.html" class="nav__logo">
+                <img src="images/logo.png" alt="SARN Technologies" class="nav__logo-img" />
+            </a>
+            <div class="nav__links" id="nav-links">
+                <a href="index.html" class="nav__link">Home</a>
+                <a href="about.html" class="nav__link">About</a>
+                <a href="services.html" class="nav__link">Services</a>
+                <a href="projects.html" class="nav__link">Projects</a>
+                <a href="contact.html" class="nav__link">Contact</a>
+                <a href="https://sarn-technologies-21d6e.web.app/login" class="nav__link nav__link--cta" target="_blank"
+                    rel="noopener">Login</a>
+            </div>
+            <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav__overlay" id="nav-overlay"></div>
+
+    <!-- ── Hero — same .hero class as all other pages ── -->
+    <section class="hero" id="services-hero">
+        <div class="hero__decor hero__decor--1"></div>
+        <div class="hero__decor hero__decor--2"></div>
+        <div class="hero__decor hero__decor--3"></div>
+        <div class="container hero__content">
+            <span class="eyebrow eyebrow--light">What We Offer</span>
+            <h1>Our Services</h1>
+            <p>High-impact solutions that simplify complex data, strengthen compliance, and enhance operational
+                performance across every regulated industry.</p>
+            <div class="hero__buttons">
+                <a href="#services-list" class="btn btn--white">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Services Tabs ── -->
+    <section class="s-tabs-section" id="services-list">
+        <div class="s-container">
+            <div class="s-header fade-up">
+                <span class="eyebrow">Our Expertise</span>
+                <h2>End-to-End Service Coverage</h2>
+                <p>Select a service below to explore how we solve your most critical operational challenges.</p>
+            </div>
+
+            <div class="s-tabs">
+                <div class="s-tabs__list" role="tablist">
+
+                    <button class="s-tab-btn active" role="tab" aria-selected="true" data-tab="risk">
+                        <span class="s-tab-btn__num">01</span>
+                        <span class="s-tab-btn__icon"><svg width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg></span>
+                        <span class="s-tab-btn__label">Risk Management</span>
+                        <svg class="s-tab-btn__arrow" width="13" height="13" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+
+                    <button class="s-tab-btn" role="tab" data-tab="compliance">
+                        <span class="s-tab-btn__num">02</span>
+                        <span class="s-tab-btn__icon"><svg width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M9 11l3 3L22 4" />
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                            </svg></span>
+                        <span class="s-tab-btn__label">Compliance Framework</span>
+                        <svg class="s-tab-btn__arrow" width="13" height="13" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+
+                    <button class="s-tab-btn" role="tab" data-tab="ghg">
+                        <span class="s-tab-btn__num">03</span>
+                        <span class="s-tab-btn__icon"><svg width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M2 22 12 2l10 20H2z" />
+                            </svg></span>
+                        <span class="s-tab-btn__label">GHG Accounting</span>
+                        <svg class="s-tab-btn__arrow" width="13" height="13" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+
+                    <button class="s-tab-btn" role="tab" data-tab="ehs">
+                        <span class="s-tab-btn__num">04</span>
+                        <span class="s-tab-btn__icon"><svg width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                            </svg></span>
+                        <span class="s-tab-btn__label">EHS Management</span>
+                        <svg class="s-tab-btn__arrow" width="13" height="13" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+
+                    <button class="s-tab-btn" role="tab" data-tab="water">
+                        <span class="s-tab-btn__num">05</span>
+                        <span class="s-tab-btn__icon"><svg width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M12 2C6 9 4 13 4 16a8 8 0 0 0 16 0c0-3-2-7-8-14z" />
+                            </svg></span>
+                        <span class="s-tab-btn__label">Water Treatment</span>
+                        <svg class="s-tab-btn__arrow" width="13" height="13" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+
+                    <button class="s-tab-btn" role="tab" data-tab="digital">
+                        <span class="s-tab-btn__num">06</span>
+                        <span class="s-tab-btn__icon"><svg width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg></span>
+                        <span class="s-tab-btn__label">Digital Transformation</span>
+                        <svg class="s-tab-btn__arrow" width="13" height="13" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="s-tabs__panels">
+
+                    <div class="s-panel active" id="panel-risk" role="tabpanel">
+                        <div class="s-panel__top">
+                            <div class="s-panel__icon"><svg width="26" height="26" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    <path d="M12 8v4M12 16h.01" />
+                                </svg></div>
+                            <div>
+                                <div class="s-panel__num">Service 01</div>
+                                <h3 class="s-panel__title">Risk Management</h3>
+                            </div>
+                        </div>
+                        <p class="s-panel__desc">We resolve quality enhancement problems by leveraging regional
+                            expertise and scaling solutions across plant operations — making standards consistent,
+                            resolving issues faster, and achieving sustainable operational improvements.</p>
+                        <div class="s-panel__features">
+                            <div class="s-panel__feature">Quality Enhancement &amp; Process Improvement</div>
+                            <div class="s-panel__feature">Operational Risk Identification &amp; Mitigation</div>
+                            <div class="s-panel__feature">Root Cause Analysis</div>
+                            <div class="s-panel__feature">Sustainable Improvement Plans</div>
+                            <div class="s-panel__feature">Cross-site Solution Scaling</div>
+                            <div class="s-panel__feature">Risk Register Development</div>
+                        </div>
+                        <div class="s-panel__actions">
+                            <a href="contact.html" class="s-btn-primary">Enquire About This Service <svg width="13"
+                                    height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg></a>
+                            <a href="projects.html" class="s-btn-link">See Related Projects <svg width="12" height="12"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <div class="s-panel" id="panel-compliance" role="tabpanel">
+                        <div class="s-panel__top">
+                            <div class="s-panel__icon"><svg width="26" height="26" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M9 11l3 3L22 4" />
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                                </svg></div>
+                            <div>
+                                <div class="s-panel__num">Service 02</div>
+                                <h3 class="s-panel__title">Compliance Management Framework</h3>
+                            </div>
+                        </div>
+                        <p class="s-panel__desc">We identify relevant rules, regulations, and stakeholder expectations
+                            for your industry, then establish effective monitoring systems to verify and ensure ongoing
+                            compliance — keeping your business audit-ready at all times.</p>
+                        <div class="s-panel__features">
+                            <div class="s-panel__feature">Regulatory Identification &amp; Obligation Mapping</div>
+                            <div class="s-panel__feature">Cloud-Based Compliance Registers</div>
+                            <div class="s-panel__feature">Proactive Risk Alerts &amp; Warnings</div>
+                            <div class="s-panel__feature">Compliance Monitoring &amp; Audit Support</div>
+                            <div class="s-panel__feature">Stakeholder Expectation Analysis</div>
+                            <div class="s-panel__feature">Compliance Gap Analysis</div>
+                        </div>
+                        <div class="s-panel__actions">
+                            <a href="contact.html" class="s-btn-primary">Enquire About This Service <svg width="13"
+                                    height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg></a>
+                            <a href="projects.html" class="s-btn-link">See Related Projects <svg width="12" height="12"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <div class="s-panel" id="panel-ghg" role="tabpanel">
+                        <div class="s-panel__top">
+                            <div class="s-panel__icon"><svg width="26" height="26" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M2 22 12 2l10 20H2z" />
+                                    <path d="M12 9v4" />
+                                    <circle cx="12" cy="17" r="0.5" />
+                                </svg></div>
+                            <div>
+                                <div class="s-panel__num">Service 03</div>
+                                <h3 class="s-panel__title">Green House Gas Accounting</h3>
+                            </div>
+                        </div>
+                        <p class="s-panel__desc">We help you measure, manage, and report your carbon footprint in line
+                            with global standards. Organizational activities result in GHG emissions measured as CO₂
+                            equivalent — we turn that data into a strategic sustainability advantage.</p>
+                        <div class="s-panel__features">
+                            <div class="s-panel__feature">GHG Inventory (Scope 1, 2 &amp; 3)</div>
+                            <div class="s-panel__feature">Carbon Footprint Measurement &amp; Reporting</div>
+                            <div class="s-panel__feature">CO₂ Equivalent Calculations</div>
+                            <div class="s-panel__feature">ESG Disclosure Frameworks</div>
+                            <div class="s-panel__feature">Net-Zero &amp; Reduction Strategy</div>
+                            <div class="s-panel__feature">Energy Efficiency Programs</div>
+                        </div>
+                        <div class="s-panel__actions">
+                            <a href="contact.html" class="s-btn-primary">Enquire About This Service <svg width="13"
+                                    height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg></a>
+                            <a href="projects.html" class="s-btn-link">See Related Projects <svg width="12" height="12"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <div class="s-panel" id="panel-ehs" role="tabpanel">
+                        <div class="s-panel__top">
+                            <div class="s-panel__icon"><svg width="26" height="26" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                </svg></div>
+                            <div>
+                                <div class="s-panel__num">Service 04</div>
+                                <h3 class="s-panel__title">EHS Management System</h3>
+                            </div>
+                        </div>
+                        <p class="s-panel__desc">We assist organizations in creating ISO-compliant Quality, Environment,
+                            and Safety management systems aligned with business processes — including training for
+                            management and staff with ongoing support to deliver measurable results.</p>
+                        <div class="s-panel__features">
+                            <div class="s-panel__feature">ISO 14001 &amp; ISO 45001 Implementation</div>
+                            <div class="s-panel__feature">Environment &amp; Safety Policy Development</div>
+                            <div class="s-panel__feature">Management &amp; Staff Training</div>
+                            <div class="s-panel__feature">Incident Reporting &amp; Investigation</div>
+                            <div class="s-panel__feature">EHS Performance Dashboards</div>
+                            <div class="s-panel__feature">Ongoing Compliance Support</div>
+                        </div>
+                        <div class="s-panel__actions">
+                            <a href="contact.html" class="s-btn-primary">Enquire About This Service <svg width="13"
+                                    height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg></a>
+                            <a href="projects.html" class="s-btn-link">See Related Projects <svg width="12" height="12"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <div class="s-panel" id="panel-water" role="tabpanel">
+                        <div class="s-panel__top">
+                            <div class="s-panel__icon"><svg width="26" height="26" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M12 2C6 9 4 13 4 16a8 8 0 0 0 16 0c0-3-2-7-8-14z" />
+                                </svg></div>
+                            <div>
+                                <div class="s-panel__num">Service 05</div>
+                                <h3 class="s-panel__title">Water &amp; Wastewater Treatment</h3>
+                            </div>
+                        </div>
+                        <p class="s-panel__desc">We develop, provide, set up, and operate electro-mechanical systems for
+                            industrial water management — from Sewage Treatment to Reverse Osmosis and Effluent
+                            Treatment, designed for industrial-scale reliability and compliance.</p>
+                        <div class="s-panel__features">
+                            <div class="s-panel__feature">Sewage Treatment Solutions (STP)</div>
+                            <div class="s-panel__feature">Reverse Osmosis (RO) Systems</div>
+                            <div class="s-panel__feature">Effluent Treatment Solutions (ETP)</div>
+                            <div class="s-panel__feature">Water Filtration &amp; Softening</div>
+                            <div class="s-panel__feature">Electro-Mechanical Integration</div>
+                            <div class="s-panel__feature">System Commissioning &amp; Support</div>
+                        </div>
+                        <div class="s-panel__actions">
+                            <a href="contact.html" class="s-btn-primary">Enquire About This Service <svg width="13"
+                                    height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg></a>
+                            <a href="projects.html" class="s-btn-link">See Related Projects <svg width="12" height="12"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <div class="s-panel" id="panel-digital" role="tabpanel">
+                        <div class="s-panel__top">
+                            <div class="s-panel__icon"><svg width="26" height="26" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg></div>
+                            <div>
+                                <div class="s-panel__num">Service 06</div>
+                                <h3 class="s-panel__title">Digital Transformation</h3>
+                            </div>
+                        </div>
+                        <p class="s-panel__desc">A holistic strategy to implement digital technologies that keep
+                            processes up to date, efficient, and better informed — enabling organizations to become more
+                            flexible, data-driven, and future-ready while delivering greater value.</p>
+                        <div class="s-panel__features">
+                            <div class="s-panel__feature">Process Automation &amp; Workflow Design</div>
+                            <div class="s-panel__feature">Data Digitization &amp; Migration</div>
+                            <div class="s-panel__feature">Analytics &amp; Reporting Dashboards</div>
+                            <div class="s-panel__feature">Legacy System Modernization</div>
+                            <div class="s-panel__feature">Digital Strategy Consulting</div>
+                            <div class="s-panel__feature">Cloud Integration &amp; Deployment</div>
+                        </div>
+                        <div class="s-panel__actions">
+                            <a href="contact.html" class="s-btn-primary">Enquire About This Service <svg width="13"
+                                    height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg></a>
+                            <a href="projects.html" class="s-btn-link">See Related Projects <svg width="12" height="12"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Stats Band ── -->
+    <section class="s-stats">
+        <div class="s-stats__inner">
+            <div class="s-stats__item fade-up">
+                <div class="s-stats__num">10<span>+</span></div>
+                <div class="s-stats__label">Years of Industry Experience</div>
+            </div>
+            <div class="s-stats__item fade-up">
+                <div class="s-stats__num">6</div>
+                <div class="s-stats__label">Core Service Domains</div>
+            </div>
+            <div class="s-stats__item fade-up">
+                <div class="s-stats__num">ISO</div>
+                <div class="s-stats__label">Compliant Frameworks &amp; Systems</div>
+            </div>
+            <div class="s-stats__item fade-up">
+                <div class="s-stats__num">360<span>°</span></div>
+                <div class="s-stats__label">End-to-End Operational Coverage</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Why Choose Us ── -->
+    <section class="s-why">
+        <div class="s-container">
+            <div class="s-why__header fade-up">
+                <span class="eyebrow">Why SARN</span>
+                <h2>What Sets Us Apart</h2>
+                <p>We don't just deliver services — we build long-term partnerships grounded in expertise,
+                    accountability, and measurable results.</p>
+            </div>
+            <div class="s-why__grid">
+
+                <div class="s-why__card fade-up">
+                    <div class="s-why__card-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                    </div>
+                    <div class="s-why__card-body">
+                        <h3>Over a Decade of Proven Expertise</h3>
+                        <p>More than ten years of delivering back-office excellence and digital transformation across
+                            diverse regulated industries — building a track record of consistent, high-quality results.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="s-why__card fade-up">
+                    <div class="s-why__card-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="M9 12l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <div class="s-why__card-body">
+                        <h3>ISO-Aligned Compliance Frameworks</h3>
+                        <p>Every solution we design aligns with ISO 14001, ISO 45001, and relevant regulatory standards
+                            — so your operations stay compliant, audit-ready, and protected from risk.</p>
+                    </div>
+                </div>
+
+                <div class="s-why__card fade-up">
+                    <div class="s-why__card-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg>
+                    </div>
+                    <div class="s-why__card-body">
+                        <h3>Measurable, Sustainable Impact</h3>
+                        <p>We focus on outcomes you can track — reduced risk, improved performance, and lower
+                            operational costs. Our 6-D methodology ensures every engagement delivers tangible, lasting
+                            value.</p>
+                    </div>
+                </div>
+
+                <div class="s-why__card fade-up">
+                    <div class="s-why__card-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <div class="s-why__card-body">
+                        <h3>End-to-End Partnership Model</h3>
+                        <p>From discovery and design through deployment and ongoing support, we stay engaged at every
+                            stage. Our team becomes an extension of yours — invested in your success for the long term.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer class="footer" id="main-footer">
+        <div class="footer__top-accent"></div>
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <img src="images/logo.png" alt="SARN Technologies" class="footer__logo-img" />
+                    <p class="footer__tagline">Smarter Operations. Better Performance. Sustainable Growth.</p>
+                </div>
+                <div class="footer__column">
+                    <h4>Company</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer__column">
+                    <h4>Business</h4>
+                    <a href="projects.html">Projects</a>
+                    <a href="about.html#team">Our Team</a>
+                </div>
+                <div class="footer__column">
+                    <h4>Get in Touch</h4>
+                    <a href="mailto:info@sarntech.in">info@sarntech.in</a>
+                    <a href="https://www.linkedin.com/company/sarn-technologies-pvt-ltd/" target="_blank"
+                        rel="noopener">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">© 2026 SARN TECHNOLOGIES. All rights reserved.</div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        const tabs = document.querySelectorAll('.s-tab-btn');
+        const panels = document.querySelectorAll('.s-panel');
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+                panels.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
