@@ -7,14 +7,14 @@
     <title>Project Executive Programme — SARN Technologies</title>
     <meta name="description"
         content="SARN Technologies Project Executive Programme — hiring and deploying trained compliance professionals to support EHS, SDS, and ESG operations for global clients." />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" href="images/logo.png" />
     <link rel="stylesheet" href="style.css" />
     <style>
-        /* ── Project Detail Styles ── */
         .proj-body {
             background: #f4f7fc;
         }
 
-        /* Overview strip */
         .proj-overview {
             background: #fff;
             border-bottom: 1px solid rgba(30, 127, 232, .1);
@@ -59,7 +59,6 @@
             line-height: 1.3;
         }
 
-        /* Content layout */
         .proj-content {
             max-width: 1100px;
             margin: 0 auto;
@@ -111,7 +110,6 @@
             margin-bottom: 0;
         }
 
-        /* Responsibilities list */
         .proj-roles {
             display: flex;
             flex-direction: column;
@@ -155,7 +153,6 @@
             padding-top: 6px;
         }
 
-        /* Tags / tech */
         .proj-tags {
             display: flex;
             flex-wrap: wrap;
@@ -173,7 +170,6 @@
             padding: 6px 14px;
         }
 
-        /* Sidebar */
         .proj-sidebar {
             position: sticky;
             top: 96px;
@@ -235,34 +231,34 @@
             letter-spacing: 0.12em;
             text-transform: uppercase;
             color: #7a93c8;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
-        .proj-sidebar__highlight p {
-            font-size: 0.88rem;
+        .proj-outcome-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .proj-outcome-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .proj-outcome-check {
+            color: #1e7fe8;
+            font-size: 1rem;
+            line-height: 1;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .proj-outcome-text {
+            font-size: 0.87rem;
             color: #9fb0d3;
-            line-height: 1.7;
-            margin-bottom: 18px;
+            line-height: 1.6;
         }
 
-        .proj-sidebar__btn {
-            display: block;
-            text-align: center;
-            padding: 12px 20px;
-            background: #1e7fe8;
-            color: #fff;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.88rem;
-            text-decoration: none;
-            transition: background .2s;
-        }
-
-        .proj-sidebar__btn:hover {
-            background: #1a6fd4;
-        }
-
-        /* Related projects */
         .proj-related {
             background: #fff;
             border-top: 1px solid rgba(30, 127, 232, .08);
@@ -455,7 +451,6 @@
                 <h2>What Project Executives Do</h2>
                 <p>Each Project Executive is trained across the full compliance documentation lifecycle and assigned to
                     specific client workstreams. Core responsibilities include:</p>
-
                 <div class="proj-roles">
 
                     <div class="proj-role-item">
@@ -597,11 +592,31 @@
                 </div>
             </div>
 
+            <!-- Key Outcomes — replaces Get in Touch -->
             <div class="proj-sidebar__highlight">
-                <h4>Interested?</h4>
-                <p>Whether you're a company looking for trained compliance staff, or a candidate seeking a structured
-                    entry into EHS operations — we'd like to hear from you.</p>
-                <a href="contact.html" class="proj-sidebar__btn">Get in Touch →</a>
+                <h4>Key Outcomes</h4>
+                <div class="proj-outcome-item">
+                    <span class="proj-outcome-check">✓</span>
+                    <span class="proj-outcome-text">Compliance-ready professionals deployed from day one</span>
+                </div>
+                <div class="proj-outcome-item">
+                    <span class="proj-outcome-check">✓</span>
+                    <span class="proj-outcome-text">Reduced onboarding time and zero training overhead for
+                        clients</span>
+                </div>
+                <div class="proj-outcome-item">
+                    <span class="proj-outcome-check">✓</span>
+                    <span class="proj-outcome-text">Quality assured by SARN's delivery framework</span>
+                </div>
+                <div class="proj-outcome-item">
+                    <span class="proj-outcome-check">✓</span>
+                    <span class="proj-outcome-text">Hands-on exposure to Genny AI, CMRT, EMRT &amp; ESG workflows</span>
+                </div>
+                <div class="proj-outcome-item">
+                    <span class="proj-outcome-check">✓</span>
+                    <span class="proj-outcome-text">Scalable model — expand or contract workforce as project demands
+                        change</span>
+                </div>
             </div>
 
         </aside>

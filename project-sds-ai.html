@@ -7,7 +7,389 @@
   <title>Workflow Automation Platform — SARN Technologies</title>
   <meta name="description"
     content="Case study: How SARN Technologies built an AI-powered workflow management system for SDS processing using Groq LLaMA 3.3 70B, React, and Google Cloud Run." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── HR Module Section ── */
+    .hr-section {
+      background: #f4f7fc;
+      padding: 96px 0;
+    }
+
+    .hr-section--dark {
+      background: #fff;
+      padding: 96px 0;
+    }
+
+    .hr-header {
+      max-width: 760px;
+      margin-bottom: 56px;
+    }
+
+    .hr-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #0f1b35;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hr-header p {
+      font-size: 0.97rem;
+      color: #5a6a8a;
+      line-height: 1.8;
+    }
+
+    /* Stats band */
+    .hr-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .hr-stat {
+      background: #0f1b35;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s;
+    }
+
+    .hr-stat:hover {
+      transform: translateY(-3px);
+    }
+
+    .hr-stat::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 120px 120px at 80% 20%, rgba(30, 127, 232, .2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hr-stat__num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .hr-stat__num span {
+      color: #1e7fe8;
+    }
+
+    .hr-stat__label {
+      font-size: 0.82rem;
+      color: #7a93c8;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Two-col feature layout */
+    .hr-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .hr-col-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hr-col-head__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1e7fe8, #0a4fa8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .hr-col-head h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f1b35;
+    }
+
+    .hr-col-head span {
+      font-size: 0.75rem;
+      color: #1e7fe8;
+      font-weight: 600;
+    }
+
+    .hr-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hr-feature {
+      background: #fff;
+      border: 1px solid rgba(30, 127, 232, .1);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .hr-feature:hover {
+      border-color: rgba(30, 127, 232, .28);
+      box-shadow: 0 4px 16px rgba(30, 127, 232, .08);
+    }
+
+    .hr-feature__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1e7fe8;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .hr-feature__body h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f1b35;
+      margin-bottom: 3px;
+    }
+
+    .hr-feature__body p {
+      font-size: 0.82rem;
+      color: #5a6a8a;
+      line-height: 1.6;
+    }
+
+    /* Collapsible extra features */
+    .hr-feature--extra {
+      display: none;
+    }
+
+    .hr-feature-list.is-expanded .hr-feature--extra {
+      display: flex;
+    }
+
+    .hr-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px dashed rgba(30, 127, 232, .35);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e7fe8;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      width: 100%;
+      text-align: left;
+    }
+
+    .hr-toggle:hover {
+      background: rgba(30, 127, 232, .05);
+      border-color: rgba(30, 127, 232, .55);
+    }
+
+    .hr-toggle__icon {
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+
+    .hr-toggle.is-expanded .hr-toggle__icon {
+      transform: rotate(180deg);
+    }
+
+    .hr-toggle.is-expanded .hr-toggle__text-more {
+      display: none;
+    }
+
+    .hr-toggle__text-less {
+      display: none;
+    }
+
+    .hr-toggle.is-expanded .hr-toggle__text-less {
+      display: inline;
+    }
+
+    /* Security grid */
+    .hr-security {
+      background: linear-gradient(135deg, #0f1b35, #1a3264);
+      border-radius: 20px;
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hr-security::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 400px 300px at 90% 30%, rgba(30, 127, 232, .15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hr-security__inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hr-security__header {
+      margin-bottom: 28px;
+    }
+
+    .hr-security__header h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .hr-security__header p {
+      font-size: 0.9rem;
+      color: #7a93c8;
+      line-height: 1.6;
+    }
+
+    .hr-security__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .hr-security__item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .hr-security__item-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(30, 127, 232, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1e7fe8;
+      flex-shrink: 0;
+    }
+
+    .hr-security__item h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .hr-security__item p {
+      font-size: 0.8rem;
+      color: #9fb0d3;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .hr-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hr-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .hr-security__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hr-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hr-security {
+        padding: 32px 20px;
+      }
+    }
+
+    /* ── Match "Results" metrics styling to HR stats cards ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 36px 0 48px;
+    }
+
+    .metric {
+      background: #0f1b35;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .metric:hover {
+      transform: translateY(-3px);
+    }
+
+    .metric::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 120px 120px at 80% 20%, rgba(30, 127, 232, .2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .metric__number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .metric__label {
+      font-size: 0.82rem;
+      color: #7a93c8;
+      font-weight: 500;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 900px) {
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -44,10 +426,7 @@
       <h1>Workflow Automation Platform</h1>
       <p>Automating the complete Safety Data Sheet lifecycle — from document verification to billing — with cloud-native
         architecture and generative AI.</p>
-
-      <!-- Meta Bar -->
       <div class="meta-bar">
-        <div class="meta-bar__item"><strong>Client:</strong>&nbsp;SARN Technologies</div>
         <div class="meta-bar__item"><strong>Domain:</strong>&nbsp;Chemical Safety / EHS</div>
         <div class="meta-bar__item"><strong>Type:</strong>&nbsp;Internal Product Build</div>
         <div class="meta-bar__item"><strong>Cloud:</strong>&nbsp;Google Cloud Run</div>
@@ -68,7 +447,6 @@
           manual workflows created significant gaps in visibility, accuracy, and compliance.
         </p>
       </div>
-
       <div class="challenge-list fade-up">
         <div class="challenge-list__item">
           <p>Limited visibility into task ownership and real-time workflow status across teams.</p>
@@ -110,192 +488,503 @@
           AI embedded throughout each stage.
         </p>
       </div>
-
       <div class="grid grid--3 fade-up" style="margin-top:36px;">
-
         <div class="card" id="contrib-workflow">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="3" />
               <path
                 d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>Role-Based Workflow Engine</h3>
           <p>Controlled task allocation with defined roles ensuring accountability and preventing duplicate or untracked
             processing.</p>
         </div>
-
         <div class="card" id="contrib-chatbot">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>AI Chatbot Integration</h3>
-          <p>AI-powered assistant capable of answering business queries from live
-            organisational data.</p>
+          <p>AI-powered assistant answering business queries from live organisational data, giving admins instant
+            visibility without digging through reports.</p>
         </div>
-
         <div class="card" id="contrib-scanner">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <polyline points="4 7 4 4 20 4 20 7" />
               <polyline points="4 17 4 20 20 20 20 17" />
               <line x1="2" y1="12" x2="22" y2="12" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>Intelligent SDS Scanner</h3>
           <p>AI document scanner that extracts structured information from uploaded PDF SDS files, eliminating manual
             transcription.</p>
         </div>
-
         <div class="card" id="contrib-translate">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
               <line x1="2" y1="12" x2="22" y2="12" />
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>Multilingual PDF Translation</h3>
           <p>Automated translation of international SDS documents into English, removing language as a processing
             barrier.</p>
         </div>
-
+        <div class="card" id="contrib-audit">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg></div>
+          <h3>Timestamped Audit Trails</h3>
+          <p>Every action — upload, review, supersede, approval — logged automatically, giving admins a complete,
+            regulator-ready compliance record.</p>
+        </div>
         <div class="card" id="contrib-reporting">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <line x1="18" y1="20" x2="18" y2="10" />
               <line x1="12" y1="20" x2="12" y2="4" />
               <line x1="6" y1="20" x2="6" y2="14" />
-            </svg>
-          </div>
-          <h3>Automated Reporting &amp; Billing</h3>
+            </svg></div>
+          <h3>Automated Analytical Reporting &amp; Billing</h3>
           <p>Automated reporting, accurate billing calculations, workload monitoring dashboards, and real-time
             notifications.</p>
         </div>
-
         <div class="card" id="contrib-security">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>Enterprise-Grade Security</h3>
           <p>JWT authentication, bcrypt password hashing, prompt injection protection, and environment-based secret
             management.</p>
         </div>
-
         <div class="card" id="contrib-google">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
               <line x1="16" y1="2" x2="16" y2="6" />
               <line x1="8" y1="2" x2="8" y2="6" />
               <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>Google Workspace Integration</h3>
           <p>Google Meet and Calendar integration for seamless scheduling and team collaboration within the platform.
           </p>
         </div>
-
         <div class="card" id="contrib-cloud">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>Scalable Cloud Architecture</h3>
           <p>Built on Google Cloud Run and Firebase for auto-scaling, zero-downtime deployments, and distributed team
             support.</p>
         </div>
-
         <div class="card" id="contrib-email">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
               <polyline points="22,6 12,13 2,6" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>Email Notifications</h3>
-          <p>Automated email notifications triggered instantly when chemical processing thresholds or predefined task milestones are met.</p>
+          <p>Automated email notifications triggered instantly when chemical processing thresholds or predefined task
+            milestones are met.</p>
         </div>
-
         <div class="card" id="contrib-monitoring">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>Live Monitoring System</h3>
-          <p>Real-time activity dashboards tracking queue sizes, transcriber outputs, and pipeline processing speeds dynamically.</p>
+          <p>Real-time activity dashboards tracking queue sizes, transcriber outputs, and pipeline processing speeds.
+          </p>
         </div>
-
         <div class="card" id="contrib-team-chat">
-          <div class="card__icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="card__icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M17 8h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2v4l-4-4H9a1.99 1.99 0 0 1-2-2" />
               <path d="M3 14V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4l-4 4v-4H5a2 2 0 0 1-2-2z" />
-            </svg>
-          </div>
+            </svg></div>
           <h3>Enabled Team Chat</h3>
-          <p>Integrated collaborative chat rooms facilitating instant peer communication and review discussion directly within the workspace.</p>
+          <p>Integrated collaborative chat rooms closing the coordination gap that caused duplicate processing.</p>
         </div>
-
       </div>
 
       <!-- Tech Stack -->
       <div class="tech-stack fade-up"
-        style="margin-top:56px; padding:36px; background:var(--white); border:1px solid var(--border); border-radius:var(--radius);">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--navy); margin-bottom:20px;">Technology Stack</h3>
-        <div class="tech-stack__row">
-          <span class="tech-stack__label">Frontend</span>
-          <span class="tech-pill">React 18</span>
-          <span class="tech-pill">Vite</span>
+        style="margin-top:40px; padding:22px 28px; background:var(--white); border:1px solid var(--border); border-radius:var(--radius);">
+        <h3 style="width:100%; font-size:0.95rem; font-weight:700; color:var(--navy); margin-bottom:12px;">Technology
+          Stack</h3>
+        <span class="tech-stack__label">Frontend</span><span class="tech-pill">JavaScript, React, Vite</span><span
+          class="tech-stack__sep">|</span>
+        <span class="tech-stack__label">Backend</span><span class="tech-pill">Node.js, Express.js, Python
+          Flask</span><span class="tech-stack__sep">|</span>
+        <span class="tech-stack__label">Database</span><span class="tech-pill">Firebase Firestore</span><span
+          class="tech-stack__sep">|</span>
+        <span class="tech-stack__label">Cloud</span><span class="tech-pill">Google Cloud Run, Firebase
+          Hosting</span><span class="tech-stack__sep">|</span>
+        <span class="tech-stack__label">AI</span><span class="tech-pill">Groq API</span><span
+          class="tech-stack__sep">|</span>
+        <span class="tech-stack__label">Auth</span><span class="tech-pill">JWT, bcrypt, Gmail OAuth2</span><span
+          class="tech-stack__sep">|</span>
+        <span class="tech-stack__label">Integrations</span><span class="tech-pill">Google Calendar API</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HR Module ── -->
+  <section class="hr-section" id="sds-ai-hr">
+    <div class="container">
+
+      <div class="hr-header fade-up">
+        <span class="eyebrow">Platform Extension</span>
+        <h2>Built-In HR Module</h2>
+        <p>A self-contained HR system inside the same workflow app — employee self-service on one side, full
+          administrative control on the other, covering leave, payroll, attendance, statutory compliance, and
+          reimbursements.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="hr-stats fade-up">
+        <div class="hr-stat">
+          <div class="hr-stat__num">8</div>
+          <div class="hr-stat__label">Employee Self-Service Tools</div>
         </div>
-        <div class="tech-stack__row">
-          <span class="tech-stack__label">Backend</span>
-          <span class="tech-pill">Node.js</span>
-          <span class="tech-pill">Express.js</span>
-          <span class="tech-pill">Python Flask</span>
+        <div class="hr-stat">
+          <div class="hr-stat__num">11</div>
+          <div class="hr-stat__label">Admin Management Tools</div>
         </div>
-        <div class="tech-stack__row">
-          <span class="tech-stack__label">Database</span>
-          <span class="tech-pill">Firebase Firestore</span>
+        <div class="hr-stat">
+          <div class="hr-stat__num">33</div>
+          <div class="hr-stat__label">HR API Endpoints</div>
         </div>
-        <div class="tech-stack__row">
-          <span class="tech-stack__label">Cloud</span>
-          <span class="tech-pill">Google Cloud Run</span>
-          <span class="tech-pill">Firebase Hosting</span>
+        <div class="hr-stat">
+          <div class="hr-stat__num">100<span>%</span></div>
+          <div class="hr-stat__label">Endpoints Require Authentication</div>
         </div>
-        <div class="tech-stack__row">
-          <span class="tech-stack__label">AI</span>
-          <span class="tech-pill">Groq API</span>
+      </div>
+
+      <!-- Employee + Admin cols -->
+      <div class="hr-cols fade-up">
+
+        <!-- Employee Side -->
+        <div>
+          <div class="hr-col-head">
+            <div class="hr-col-head__icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div>
+              <h3>Employee Self-Service</h3>
+              <span>Scoped to each employee's own records</span>
+            </div>
+          </div>
+          <div class="hr-feature-list" id="employee-feature-list">
+            <div class="hr-feature">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Leave Management</h4>
+                <p>Request leave from company-defined types plus Loss of Pay and Half Day. Shows live balance per type
+                  and tracks approval status through to decision.</p>
+              </div>
+            </div>
+            <div class="hr-feature">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Reimbursement Vouchers</h4>
+                <p>Submit expense claims with voucher &amp; payment date, debit account, payee, and multiple line items.
+                  Total and amount-in-words calculated automatically.</p>
+              </div>
+            </div>
+            <div class="hr-feature">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>My Payslips</h4>
+                <p>View and download every published monthly payslip as a PDF, generated the moment the employer
+                  finalizes payroll.</p>
+              </div>
+            </div>
+            <div class="hr-feature">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>My Attendance</h4>
+                <p>Day-by-day login/logout session history and worked-time totals, rolled up by month.</p>
+              </div>
+            </div>
+            <!-- extras (hidden by default) -->
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>HR Details</h4>
+                <p>Read-only view of the employee's own official record — employee ID, designation, department, date of
+                  joining, and contact details.</p>
+              </div>
+            </div>
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Documents</h4>
+                <p>Company-wide policy documents and files assigned directly to the employee, available to view and
+                  download in one place.</p>
+              </div>
+            </div>
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Activity Feed</h4>
+                <p>A single timeline of the employee's own leave decisions, reimbursement outcomes, and payslip
+                  publications.</p>
+              </div>
+            </div>
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Password &amp; Profile</h4>
+                <p>Self-service password reset — no admin ticket required.</p>
+              </div>
+            </div>
+          </div>
+          <button class="hr-toggle" type="button" data-target="employee-feature-list">
+            <svg class="hr-toggle__icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+            <span class="hr-toggle__text-more">Show 4 more features</span>
+            <span class="hr-toggle__text-less">Show fewer features</span>
+          </button>
         </div>
-        <div class="tech-stack__row">
-          <span class="tech-stack__label">Auth</span>
-          <span class="tech-pill">JWT</span>
-          <span class="tech-pill">bcrypt</span>
-          <span class="tech-pill">Gmail OAuth2</span>
+
+        <!-- Admin Side -->
+        <div>
+          <div class="hr-col-head">
+            <div class="hr-col-head__icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <h3>Management Console</h3>
+              <span>Full payroll, approvals &amp; compliance control</span>
+            </div>
+          </div>
+          <div class="hr-feature-list" id="admin-feature-list">
+            <div class="hr-feature">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Employee Profiles</h4>
+                <p>Create and maintain the employee master record (role, designation, department, joining date, contact
+                  info) as the single source of truth the rest of the module reads from.</p>
+              </div>
+            </div>
+            <div class="hr-feature">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Salary Structures</h4>
+                <p>Define earning components per employee, feeding a formula-driven payroll engine shared by payslips,
+                  the salary register, and Form 22.</p>
+              </div>
+            </div>
+            <div class="hr-feature">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Leave Types &amp; Approvals</h4>
+                <p>Configure company leave types and annual allotments; approve/reject employee requests with automatic
+                  balance deduction, including holiday- and weekly-off-aware handling.</p>
+              </div>
+            </div>
+            <div class="hr-feature">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Payslip Generation</h4>
+                <p>Bulk-generate monthly payslips from attendance, leave, and salary data. Draft → Finalize (locks
+                  numbers) → Publish (goes live to employee).</p>
+              </div>
+            </div>
+            <!-- extras (hidden by default) -->
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Holiday Calendar &amp; Weekly Off</h4>
+                <p>Set the annual holiday list and weekly-off pattern once — every attendance, payslip, and statutory
+                  calculation reads from it.</p>
+              </div>
+            </div>
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Salary Statement Export</h4>
+                <p>One-click Excel register of every employee's monthly payroll, ready for accounting.</p>
+              </div>
+            </div>
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Form 22 — Statutory Compliance</h4>
+                <p>The Karnataka Muster Roll cum Register of Wages, auto-assembled as a print-ready PDF — one page per
+                  employee — for all staff or a chosen selection.</p>
+              </div>
+            </div>
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Reimbursement Approvals</h4>
+                <p>Review, approve or reject employee vouchers, and mark them paid once processed.</p>
+              </div>
+            </div>
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Company Documents</h4>
+                <p>Upload and manage documents targeted to a single employee or shared company-wide.</p>
+              </div>
+            </div>
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Attendance &amp; Live Monitoring</h4>
+                <p>Real-time view of who's currently active, idle-time detection, daily/weekly work totals, and streaks
+                  for consecutive full workdays.</p>
+              </div>
+            </div>
+            <div class="hr-feature hr-feature--extra">
+              <div class="hr-feature__dot"></div>
+              <div class="hr-feature__body">
+                <h4>Consolidated Reports</h4>
+                <p>Cross-workflow view of who did what across every business line, with today / 7-day / month / custom
+                  date filtering.</p>
+              </div>
+            </div>
+          </div>
+          <button class="hr-toggle" type="button" data-target="admin-feature-list">
+            <svg class="hr-toggle__icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+            <span class="hr-toggle__text-more">Show 7 more features</span>
+            <span class="hr-toggle__text-less">Show fewer features</span>
+          </button>
         </div>
-        <div class="tech-stack__row">
-          <span class="tech-stack__label">Integrations</span>
-          <span class="tech-pill">Google Calendar API</span>
-          <span class="tech-pill">Google Meet</span>
+
+      </div>
+
+      <!-- Security -->
+      <div class="hr-security fade-up">
+        <div class="hr-security__inner">
+          <div class="hr-security__header">
+            <h3>Security Posture</h3>
+            <p>Every item below is enforced on the server — not just hidden in the interface.</p>
+          </div>
+          <div class="hr-security__grid">
+            <div class="hr-security__item">
+              <div class="hr-security__item-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <div>
+                <h4>Login Required, Everywhere</h4>
+                <p>Every HR endpoint checks for a valid signed session token before doing anything. No route returns
+                  employee data to an unauthenticated request.</p>
+              </div>
+            </div>
+            <div class="hr-security__item">
+              <div class="hr-security__item-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div>
+                <h4>Passwords Hashed, Never Exposed</h4>
+                <p>Stored with industry-standard hashing, never returned in any API response including the admin's
+                  user-directory endpoint.</p>
+              </div>
+            </div>
+            <div class="hr-security__item">
+              <div class="hr-security__item-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <div>
+                <h4>Role-Based Access Control</h4>
+                <p>Payroll, approvals, statutory exports, and employee-record edits are restricted to management on the
+                  server itself — not just hidden buttons.</p>
+              </div>
+            </div>
+            <div class="hr-security__item">
+              <div class="hr-security__item-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 8v4M12 16h.01" />
+                </svg>
+              </div>
+              <div>
+                <h4>Employee Data is Self-Scoped</h4>
+                <p>My payslips, my attendance, my leave always resolve from the caller's own verified identity — one
+                  employee cannot view another's records.</p>
+              </div>
+            </div>
+            <div class="hr-security__item">
+              <div class="hr-security__item-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </div>
+              <div>
+                <h4>Brute-Force Protection</h4>
+                <p>Login and password-reset are rate-limited to prevent automated credential attacks.</p>
+              </div>
+            </div>
+            <div class="hr-security__item">
+              <div class="hr-security__item-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <div>
+                <h4>Gated Statutory Exports</h4>
+                <p>Payroll registers and Form 22 filings are downloadable only by an authenticated Super Admin session,
+                  never a public link.</p>
+              </div>
+            </div>
+            <div class="hr-security__item">
+              <div class="hr-security__item-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                </svg>
+              </div>
+              <div>
+                <h4>Locked-Down Origins</h4>
+                <p>The API only answers requests from SARN's own deployed application, not arbitrary third-party sites.
+                </p>
+              </div>
+            </div>
+            <div class="hr-security__item">
+              <div class="hr-security__item-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="9 11 12 14 22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <div>
+                <h4>Minimal Sensitive Data</h4>
+                <p>Bank details, PAN, UAN, and ESI numbers are not collected or stored; reimbursement receipt images are
+                  not retained after review.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -310,22 +999,14 @@
         <h2 class="section-header" style="text-align:left; margin:0 0 12px;">Faster, secure, and fully automated SDS
           operations</h2>
       </div>
-
       <div class="metrics fade-up">
-        <div class="metric">
-          <span class="metric__number">100%</span>
-          <span class="metric__label">Workflow Automated</span>
-        </div>
-        <div class="metric">
-          <span class="metric__number">8</span>
-          <span class="metric__label">Manual Pain Points Eliminated</span>
-        </div>
-        <div class="metric">
-          <span class="metric__number">AI</span>
-          <span class="metric__label">At Every Processing Stage</span>
-        </div>
+        <div class="metric"><span class="metric__number">100%</span><span class="metric__label">Workflow
+            Automated</span></div>
+        <div class="metric"><span class="metric__number">8</span><span class="metric__label">Manual Pain Points
+            Eliminated</span></div>
+        <div class="metric"><span class="metric__number">AI</span><span class="metric__label">At Every Processing
+            Stage</span></div>
       </div>
-
       <ul class="outcome-list fade-up">
         <li>Standardised and fully automated the complete SDS processing lifecycle.</li>
         <li>Reduced manual effort and minimised processing errors through AI-assisted handling.</li>
@@ -334,21 +1015,43 @@
         <li>Enhanced collaboration through embedded Google Meet and Calendar integration.</li>
         <li>Increased data security using enterprise-grade authentication and access controls.</li>
         <li>Enabled scalable SDS processing across distributed teams with architecture built for future growth.</li>
+        <li>Delivered a complete built-in HR module covering payroll, leave, attendance, and statutory compliance.</li>
       </ul>
     </div>
   </section>
 
-  <!-- ── CTA ── -->
-  <section class="cta-section" id="sds-ai-cta">
-    <div class="container fade-up">
-      <h2>This Is What Digital Transformation Looks Like in Practice</h2>
-      <p>Explore the full range of IT, compliance, and sustainability services we bring to every engagement.</p>
-      <a href="services.html" class="btn btn--primary">Explore Our Services →</a>
+  <!-- ── Related Projects ── -->
+  <section class="section section--pale" id="sds-ai-related">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Explore More</span>
+        <h2>Related Projects</h2>
+      </div>
+      <div class="grid grid--2" style="max-width:900px; margin:0 auto;">
+        <div class="card fade-up" style="display:flex; flex-direction:column;">
+          <div class="card__tag">Chemical Safety &amp; EHS</div>
+          <h3>Chemical Safety Data Management &amp; SDS Transcription</h3>
+          <p>Transforming a fragmented, non-compliant SDS library into a fully GHS-ready, EHS-integrated asset.</p>
+          <div style="margin-top:auto; padding-top:20px;">
+            <a href="project-sds-processing.html" class="btn btn--primary btn--sm">View Case Study →</a>
+          </div>
+        </div>
+        <div class="card fade-up" style="display:flex; flex-direction:column;">
+          <div class="card__tag">Staffing &amp; Compliance Operations</div>
+          <h3>Project Executive Programme</h3>
+          <p>Deploying trained compliance professionals to manage SDS validation, EHS documentation, and ESG data
+            operations for global clients.</p>
+          <div style="margin-top:auto; padding-top:20px;">
+            <a href="project-executive.html" class="btn btn--primary btn--sm">View Case Study →</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ── Footer ── -->
   <footer class="footer" id="main-footer">
+    <div class="footer__top-accent"></div>
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
@@ -367,7 +1070,6 @@
           <a href="projects.html">Projects</a>
           <a href="about.html#team">Our Team</a>
         </div>
-
         <div class="footer__column">
           <h4>Get in Touch</h4>
           <a href="mailto:info@sarntech.in">info@sarntech.in</a>
@@ -375,13 +1077,22 @@
             rel="noopener">LinkedIn</a>
         </div>
       </div>
-      <div class="footer__bottom">
-        © 2026 SARN TECHNOLOGIES. All rights reserved.
-      </div>
+      <div class="footer__bottom">© 2026 SARN TECHNOLOGIES. All rights reserved.</div>
     </div>
   </footer>
 
   <script src="main.js"></script>
+  <script>
+    // Toggle extra HR feature items (Show more / Show fewer)
+    document.querySelectorAll('.hr-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var list = document.getElementById(btn.getAttribute('data-target'));
+        if (!list) return;
+        var expanded = list.classList.toggle('is-expanded');
+        btn.classList.toggle('is-expanded', expanded);
+      });
+    });
+  </script>
 </body>
 
 </html>
