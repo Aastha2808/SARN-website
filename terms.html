@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms & Conditions and Privacy Policy — SARN Technologies</title>
+  <meta name="description"
+    content="Official Terms & Conditions and Privacy Policy for the SARN Platform. Review our legal terms, user responsibilities, data security, and privacy commitments." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Anthropic-Inspired Policy & Terms Layout ── */
+    .policy-page {
+      background: #faf9f6;
+      color: #191919;
+      min-height: 80vh;
+      padding: 60px 0 96px;
+      font-family: var(--font, 'Inter', sans-serif);
+    }
+
+    .policy-hero {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 48px;
+    }
+
+    .policy-hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(26, 35, 126, 0.06);
+      border: 1px solid rgba(26, 35, 126, 0.15);
+      color: #1a237e;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .policy-hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      color: #0f1b35;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .policy-hero p {
+      font-size: 1.05rem;
+      color: #5a6a8a;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* Tab Switcher */
+    .policy-tabs {
+      display: inline-flex;
+      background: #eef1f6;
+      padding: 4px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    .policy-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #5a6a8a;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .policy-tab-btn.is-active {
+      background: #ffffff;
+      color: #1a237e;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 2-Column Split Layout */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 40px;
+    }
+
+    .policy-sidebar {
+      position: sticky;
+      top: 100px;
+    }
+
+    .policy-sidebar h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #0f1b35;
+      margin-bottom: 12px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .policy-sidebar p {
+      font-size: 0.92rem;
+      color: #5a6a8a;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .policy-sidebar__note {
+      background: #ffffff;
+      border: 1px solid rgba(15, 27, 53, 0.08);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    /* Accordion List */
+    .policy-content-group {
+      display: none;
+    }
+
+    .policy-content-group.is-active {
+      display: block;
+    }
+
+    .policy-accordion-list {
+      border-top: 1px solid rgba(15, 27, 53, 0.12);
+    }
+
+    .policy-accordion {
+      border-bottom: 1px solid rgba(15, 27, 53, 0.12);
+      transition: background-color 0.2s ease;
+    }
+
+    .policy-accordion:hover {
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .policy-accordion__header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      gap: 16px;
+    }
+
+    .policy-accordion__title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f1b35;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .policy-accordion__icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(15, 27, 53, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #0f1b35;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .policy-accordion.is-open .policy-accordion__icon {
+      background: #1a237e;
+      color: #ffffff;
+      transform: rotate(180deg);
+    }
+
+    .policy-accordion__body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+      padding: 0 0;
+    }
+
+    .policy-accordion.is-open .policy-accordion__body {
+      opacity: 1;
+      padding-bottom: 24px;
+    }
+
+    .policy-accordion__body p {
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .policy-accordion__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-accordion__body ul {
+      margin: 12px 0 16px 20px;
+      list-style-type: disc;
+    }
+
+    .policy-accordion__body li {
+      font-size: 0.93rem;
+      color: #334155;
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+
+    .policy-accordion__body strong {
+      color: #0f1b35;
+      font-weight: 700;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .policy-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .policy-sidebar {
+        position: relative;
+        top: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="nav" id="main-nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="images/logo.png" alt="SARN Technologies" class="nav__logo-img" />
+      </a>
+      <div class="nav__links" id="nav-links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="services.html" class="nav__link">Services</a>
+        <a href="projects.html" class="nav__link">Projects</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+        <a href="https://sarn-technologies-21d6e.web.app/login" class="nav__link nav__link--cta" target="_blank"
+          rel="noopener">Login</a>
+      </div>
+      <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__overlay" id="nav-overlay"></div>
+
+  <!-- ── Policy Main Section ── -->
+  <main class="policy-page">
+    <div class="container">
+
+      <!-- Hero Header -->
+      <div class="policy-hero fade-up">
+        <span class="policy-hero__badge">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
+            style="margin-right: 4px;">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          Legal & Compliance
+        </span>
+        <h1>SARN Platform Governance</h1>
+        <p>Review the official Terms & Conditions and Privacy Policy for the SARN workflow management system and smart data services.</p>
+
+        <!-- Tab Switcher -->
+        <div class="policy-tabs">
+          <button type="button" class="policy-tab-btn is-active" id="tab-btn-terms" onclick="switchPolicyTab('terms')">
+            Terms & Conditions
+          </button>
+          <button type="button" class="policy-tab-btn" id="tab-btn-privacy" onclick="switchPolicyTab('privacy')">
+            Privacy Policy
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Anthropic-Style Grid -->
+      <div class="policy-grid fade-up">
+
+        <!-- Left Sticky Sidebar -->
+        <aside class="policy-sidebar">
+          <h2 id="sidebar-title">Terms & Conditions</h2>
+          <p id="sidebar-desc">
+            These terms govern user access, security responsibilities, intellectual property, and platform usage for all authorized users of the SARN Platform.
+          </p>
+          <div class="policy-sidebar__note">
+            <strong>Effective Date:</strong> July 2026<br />
+            <strong>Last Updated:</strong> July 2026<br />
+            <strong>Applies to:</strong> Employees, contractors, and authorized platform users.
+          </div>
+        </aside>
+
+        <!-- Right Accordion List Container -->
+        <div class="policy-content">
+
+          <!-- ── GROUP 1: TERMS AND CONDITIONS ── -->
+          <div class="policy-content-group is-active" id="group-terms">
+            <div class="policy-accordion-list">
+
+              <!-- 1. Acceptance of Terms -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">1. Acceptance of Terms</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>By accessing or using the SARN Platform ("the Platform"), you agree to be bound by these Terms and Conditions and our Privacy Policy. If you do not agree to these terms, you must not access or use the Platform.</p>
+                </div>
+              </div>
+
+              <!-- 2. Authorized Use -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">2. Authorized Use</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <ul>
+                    <li><strong>Credential Access:</strong> Access is granted solely to employees and authorized contractors who have been issued verified credentials by SARN Technologies.</li>
+                    <li><strong>Account Security:</strong> You are responsible for maintaining the strict confidentiality of your login credentials.</li>
+                    <li><strong>Usage Restrictions:</strong> You must not share accounts, attempt unauthorized access to restricted endpoints, or use the Platform for purposes outside assigned work duties.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 3. User Responsibilities -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">3. User Responsibilities</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <ul>
+                    <li><strong>Data Accuracy:</strong> Ensure accuracy and integrity of all data entered into the Platform (including SDS records, workflow comments, and completion status).</li>
+                    <li><strong>Prohibited Content:</strong> Do not upload malicious files, unauthorized content, or data that you are not permitted to process.</li>
+                    <li><strong>Incident Reporting:</strong> Report suspected security issues, data anomalies, or unauthorized access attempts to system administrators promptly.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 4. Intellectual Property -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">4. Intellectual Property</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>All software code, user interface designs, automated workflows, proprietary algorithms, and content within the Platform are the exclusive property of <strong>SARN Technologies Pvt. Ltd.</strong> and may not be copied, reproduced, reverse-engineered, or distributed without explicit written authorization.</p>
+                </div>
+              </div>
+
+              <!-- 5. Data Ownership -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">5. Data Ownership</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>All work products, transcribed data, analytical reports, SDS repositories, and files entered into or processed through the Platform remain the sole property of SARN Technologies Pvt. Ltd.</p>
+                </div>
+              </div>
+
+              <!-- 6. Confidentiality -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">6. Confidentiality</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>Users must maintain strict confidentiality regarding all data accessed through the Platform—including client records, chemical safety parameters, manufacturer information, and internal operational data—and must not disclose such information to unauthorized third parties.</p>
+                </div>
+              </div>
+
+              <!-- 7. Termination of Access -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">7. Termination of Access</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>Access permissions may be suspended or immediately terminated at the company's discretion upon conclusion of employment/contract, violation of security policy, or suspected unauthorized activity.</p>
+                </div>
+              </div>
+
+              <!-- 8. Limitation of Liability -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">8. Limitation of Liability</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>The Platform is provided on an "as is" and "as available" basis. SARN Technologies Pvt. Ltd. is not liable for indirect, incidental, or consequential damages arising from the use of, or inability to use, the Platform to the maximum extent permitted by law.</p>
+                </div>
+              </div>
+
+              <!-- 9. Changes to the Platform / Terms -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">9. Changes to the Platform / Terms</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>We reserve the right to modify Platform features or these Terms and Conditions at any time. Continued use of the Platform following published updates constitutes acceptance of the modified terms.</p>
+                </div>
+              </div>
+
+              <!-- 10. Governing Law -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">10. Governing Law</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>These Terms and Conditions are governed by and construed in accordance with the laws of India, without regard to conflict-of-law principles.</p>
+                </div>
+              </div>
+
+              <!-- 11. Contact -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">11. Contact Information</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>For questions or inquiries concerning these Terms and Conditions, please contact our legal and administrative team at <a href="mailto:info@sarntech.in" style="color:#1a237e;font-weight:600;">info@sarntech.in</a>.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- ── GROUP 2: PRIVACY POLICY ── -->
+          <div class="policy-content-group" id="group-privacy">
+            <div class="policy-accordion-list">
+
+              <!-- 1. Introduction -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">1. Introduction</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>This Privacy Policy explains how SARN Technologies Pvt. Ltd. ("SARN," "we," "us," or "our") collects, uses, stores, and protects information when you use the SARN platform ("the Platform"), an internal workflow management system for Safety Data Sheet (SDS) processing, data quality review, and related administrative functions.</p>
+                  <p>This Policy applies strictly to employees, contractors, and authorized users granted access to the Platform. It is not intended for the general public.</p>
+                </div>
+              </div>
+
+              <!-- 2. Information We Collect -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">2. Information We Collect</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <ul>
+                    <li><strong>Account Information:</strong> Name, employee/user ID, email address, role assignment (user/admin/superadmin), and securely hashed passwords.</li>
+                    <li><strong>Work Activity Data:</strong> Tasks assigned/completed, timestamps, workflow comments, uploaded SDS PDF documents, repository numbers, and stage histories (Search, Supersede, Transcription, Billing, Data Quality).</li>
+                    <li><strong>Profile & HR Data:</strong> Self-service profile fields, emergency contact details, and system activity logs.</li>
+                    <li><strong>Communications:</strong> Messages and operational notes transmitted through the in-app chat and feedback modules.</li>
+                    <li><strong>Technical Data:</strong> IP address, browser type, device type, login timestamps, and session tokens collected automatically for security and audit purposes.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 3. How We Use Information -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">3. How We Use Information</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <ul>
+                    <li>To operate, maintain, and secure the Platform infrastructure.</li>
+                    <li>To assign, track, and audit work streams (SLA compliance, SDS extraction, quality metrics, billing readiness).</li>
+                    <li>To authenticate user sessions and enforce server-side role-based access control (RBAC).</li>
+                    <li>To generate operational productivity dashboards, statutory reports, and audit trails.</li>
+                    <li>To comply with regulatory, legal, and contractual record-keeping obligations.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 4. Legal Basis for Processing -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">4. Legal Basis for Processing</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>Where applicable under data protection laws (e.g. GDPR / DPDP), processing is grounded on: performance of employment or contractor contracts, legitimate business interests (security, operational auditing, workflow management), and compliance with legal obligations.</p>
+                </div>
+              </div>
+
+              <!-- 5. Data Sharing & Third Parties -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">5. Data Sharing & Third Parties</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>We do not sell personal or operational data. Information is shared strictly under confidential terms with:</p>
+                  <ul>
+                    <li><strong>Cloud Infrastructure Providers:</strong> Google Cloud Platform and Firebase for secure hosting and cloud storage under strict data processing agreements.</li>
+                    <li><strong>Internal Authorized Personnel:</strong> System administrators and superadmins with verified credentials for operational support.</li>
+                    <li><strong>Legal Authorities:</strong> Where required by applicable law, regulation, subpoena, or valid legal process.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 6. Data Storage & Security -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">6. Data Storage & Security</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <ul>
+                    <li>Application data is stored securely on encrypted Google Cloud Firestore and Cloud Storage infrastructure.</li>
+                    <li>Access is restricted via signed, short-lived JWT session tokens and server-enforced role restrictions.</li>
+                    <li>Uploaded documents are protected in private, access-controlled cloud buckets.</li>
+                    <li>While enterprise-grade technical and physical safeguards are maintained, no internet-connected system is 100% immune to all threats.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 7. Data Retention -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">7. Data Retention</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>Account and work activity logs are retained for the duration of active employment or contract terms, and for up to 3 years following account deactivation to fulfill statutory audit, billing, and record-keeping mandates.</p>
+                </div>
+              </div>
+
+              <!-- 8. Your Rights -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">8. Your Rights</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>Depending on your jurisdiction, you have the right to request access to the personal data we hold, request correction of inaccurate records, or request restriction/deletion subject to statutory compliance requirements. Contact <a href="mailto:info@sarntech.in" style="color:#1a237e;font-weight:600;">info@sarntech.in</a> to submit requests.</p>
+                </div>
+              </div>
+
+              <!-- 9. Cookies & Local Storage -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">9. Cookies & Local Storage</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>The Platform uses browser local storage and authentication session tokens solely to keep authorized users securely logged in and store application UI preferences (e.g. active filters). We do not use third-party advertising or cross-site tracking technologies.</p>
+                </div>
+              </div>
+
+              <!-- 10. International Data Transfers -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">10. International Data Transfers</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>Data processed across cloud infrastructure is hosted in enterprise Google Cloud data centers with robust data protection agreements and legal transfer safeguards in place.</p>
+                </div>
+              </div>
+
+              <!-- 11. Children's Privacy -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">11. Children's Privacy</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>The Platform is designed strictly for authorized adult workforce personnel and contractors, and is not directed to or intended for use by minors.</p>
+                </div>
+              </div>
+
+              <!-- 12. Changes to This Policy -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">12. Changes to This Policy</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>We may update this Privacy Policy periodically. Material amendments will be communicated to platform users through internal system announcements or email notifications.</p>
+                </div>
+              </div>
+
+              <!-- 13. Contact Us -->
+              <div class="policy-accordion">
+                <button type="button" class="policy-accordion__header">
+                  <h4 class="policy-accordion__title">13. Contact Us</h4>
+                  <span class="policy-accordion__icon">+</span>
+                </button>
+                <div class="policy-accordion__body">
+                  <p>For questions, privacy inquiries, or data protection concerns, please contact our Data Governance team at <a href="mailto:info@sarntech.in" style="color:#1a237e;font-weight:600;">info@sarntech.in</a>.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="footer" id="main-footer">
+    <div class="footer__top-accent"></div>
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="images/logo.png" alt="SARN Technologies" class="footer__logo-img" />
+          <p class="footer__tagline">Smarter Operations. Better Performance. Sustainable Growth.</p>
+        </div>
+
+        <div class="footer__column">
+          <h4>Company</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer__column">
+          <h4>Business</h4>
+          <a href="projects.html">Projects</a>
+          <a href="about.html#team">Our Team</a>
+        </div>
+
+        <div class="footer__column">
+          <h4>Get in Touch</h4>
+          <a href="mailto:info@sarntech.in">info@sarntech.in</a>
+          <a href="https://www.linkedin.com/company/sarn-technologies-pvt-ltd/" target="_blank"
+            rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      © 2026 SARN TECHNOLOGIES. All rights reserved. | <a href="terms.html" style="color:inherit;text-decoration:underline;">Terms & Conditions</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // ── Interactive Accordion Logic ──
+    document.querySelectorAll('.policy-accordion__header').forEach(function (headerBtn) {
+      headerBtn.addEventListener('click', function () {
+        var accordion = headerBtn.closest('.policy-accordion');
+        var body = accordion.querySelector('.policy-accordion__body');
+        var icon = headerBtn.querySelector('.policy-accordion__icon');
+        var isOpen = accordion.classList.contains('is-open');
+
+        if (isOpen) {
+          accordion.classList.remove('is-open');
+          body.style.maxHeight = null;
+          icon.textContent = '+';
+        } else {
+          accordion.classList.add('is-open');
+          body.style.maxHeight = body.scrollHeight + 'px';
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    // ── Tab Switcher Logic ──
+    function switchPolicyTab(tab) {
+      var termsBtn = document.getElementById('tab-btn-terms');
+      var privacyBtn = document.getElementById('tab-btn-privacy');
+      var termsGroup = document.getElementById('group-terms');
+      var privacyGroup = document.getElementById('group-privacy');
+      var sidebarTitle = document.getElementById('sidebar-title');
+      var sidebarDesc = document.getElementById('sidebar-desc');
+
+      if (tab === 'terms') {
+        termsBtn.classList.add('is-active');
+        privacyBtn.classList.remove('is-active');
+        termsGroup.classList.add('is-active');
+        privacyGroup.classList.remove('is-active');
+        sidebarTitle.textContent = 'Terms & Conditions';
+        sidebarDesc.textContent = 'These terms govern user access, security responsibilities, intellectual property, and platform usage for all authorized users of the SARN Platform.';
+      } else {
+        privacyBtn.classList.add('is-active');
+        termsBtn.classList.remove('is-active');
+        privacyGroup.classList.add('is-active');
+        termsGroup.classList.remove('is-active');
+        sidebarTitle.textContent = 'Privacy Policy';
+        sidebarDesc.textContent = 'This policy details how SARN collects, uses, stores, and protects personal and operational data for Platform users.';
+      }
+    }
+  </script>
+
+</body>
+
+</html>

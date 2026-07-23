@@ -91,24 +91,40 @@
     }
 
     /* Two-col feature layout */
-    .hr-cols {
+    .hr-grid-four {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
       margin-bottom: 48px;
     }
 
-    .hr-col-head {
+    .hr-card-new {
+      background: #fff;
+      border: 1px solid rgba(30, 127, 232, .1);
+      border-radius: 16px;
+      padding: 32px;
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
+      flex-direction: column;
+      transition: border-color .3s, box-shadow .3s, transform .3s;
     }
 
-    .hr-col-head__icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+    .hr-card-new:hover {
+      border-color: rgba(30, 127, 232, .28);
+      box-shadow: 0 10px 30px rgba(30, 127, 232, .08);
+      transform: translateY(-4px);
+    }
+
+    .hr-card-new__header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hr-card-new__icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #1e7fe8, #0a4fa8);
       display: flex;
       align-items: center;
@@ -117,188 +133,200 @@
       flex-shrink: 0;
     }
 
-    .hr-col-head h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
+    .hr-card-new__title h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
       color: #0f1b35;
+      margin-bottom: 4px;
     }
 
-    .hr-col-head span {
-      font-size: 0.75rem;
+    .hr-card-new__title span {
+      font-size: 0.82rem;
       color: #1e7fe8;
       font-weight: 600;
+      display: block;
     }
 
-    .hr-feature-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .hr-card-new__summary {
+      font-size: 0.9rem;
+      color: #5a6a8a;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      flex-grow: 1;
     }
 
-    .hr-feature {
-      background: #fff;
-      border: 1px solid rgba(30, 127, 232, .1);
-      border-radius: 12px;
-      padding: 16px 18px;
+    .hr-card-new__capabilities {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding-top 0.3s ease, margin-top 0.3s ease;
+      border-top: 1px solid transparent;
+      padding-top: 0;
+    }
+
+    .hr-card-new__capabilities.is-expanded {
+      max-height: 300px;
+      opacity: 1;
+      border-top: 1px solid rgba(30, 127, 232, 0.1);
+      padding-top: 20px;
+      margin-top: 16px;
+    }
+
+    .hr-card-new__capabilities-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f1b35;
+      margin-bottom: 12px;
+    }
+
+    .hr-card-new__list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .hr-card-new__item {
       display: flex;
-      gap: 12px;
       align-items: flex-start;
-      transition: border-color .2s, box-shadow .2s;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #3b4b6b;
     }
 
-    .hr-feature:hover {
-      border-color: rgba(30, 127, 232, .28);
-      box-shadow: 0 4px 16px rgba(30, 127, 232, .08);
-    }
-
-    .hr-feature__dot {
-      width: 8px;
-      height: 8px;
+    .hr-card-new__bullet {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #1e7fe8;
+      margin-top: 8px;
       flex-shrink: 0;
-      margin-top: 6px;
     }
 
-    .hr-feature__body h4 {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #0f1b35;
-      margin-bottom: 3px;
-    }
-
-    .hr-feature__body p {
-      font-size: 0.82rem;
-      color: #5a6a8a;
-      line-height: 1.6;
-    }
-
-    /* Collapsible extra features */
-    .hr-feature--extra {
-      display: none;
-    }
-
-    .hr-feature-list.is-expanded .hr-feature--extra {
-      display: flex;
-    }
-
-    .hr-toggle {
-      display: flex;
+    .capabilities-toggle-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: #fff;
-      border: 1px dashed rgba(30, 127, 232, .35);
-      border-radius: 12px;
-      padding: 13px 18px;
+      justify-content: space-between;
+      width: 100%;
+      background: rgba(30, 127, 232, 0.05);
+      border: 1px solid rgba(30, 127, 232, 0.12);
+      border-radius: 8px;
+      padding: 10px 16px;
+      color: #1e7fe8;
       font-size: 0.85rem;
       font-weight: 600;
-      color: #1e7fe8;
       cursor: pointer;
-      transition: background .2s, border-color .2s;
-      width: 100%;
-      text-align: left;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      margin-top: auto;
     }
 
-    .hr-toggle:hover {
-      background: rgba(30, 127, 232, .05);
-      border-color: rgba(30, 127, 232, .55);
+    .capabilities-toggle-btn:hover {
+      background: rgba(30, 127, 232, 0.1);
+      border-color: rgba(30, 127, 232, 0.25);
+      color: #0a4fa8;
     }
 
-    .hr-toggle__icon {
-      transition: transform .2s;
+    .capabilities-toggle-btn .chevron-icon {
+      transition: transform 0.3s ease;
+      color: #1e7fe8;
       flex-shrink: 0;
     }
 
-    .hr-toggle.is-expanded .hr-toggle__icon {
+    .capabilities-toggle-btn:hover .chevron-icon {
+      color: #0a4fa8;
+    }
+
+    .capabilities-toggle-btn.is-active .chevron-icon {
       transform: rotate(180deg);
     }
 
-    .hr-toggle.is-expanded .hr-toggle__text-more {
-      display: none;
-    }
-
-    .hr-toggle__text-less {
-      display: none;
-    }
-
-    .hr-toggle.is-expanded .hr-toggle__text-less {
-      display: inline;
-    }
-
-    /* Security grid */
-    .hr-security {
-      background: linear-gradient(135deg, #0f1b35, #1a3264);
-      border-radius: 20px;
-      padding: 48px 40px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hr-security::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 400px 300px at 90% 30%, rgba(30, 127, 232, .15) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hr-security__inner {
-      position: relative;
-      z-index: 1;
-    }
-
+    /* ── Security Posture — flat white card-grid, matches preview ── */
     .hr-security__header {
-      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(15, 27, 53, .08);
     }
 
     .hr-security__header h3 {
       font-size: 1.3rem;
       font-weight: 800;
-      color: #fff;
-      margin-bottom: 8px;
+      color: #0f1b35;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
     }
 
     .hr-security__header p {
-      font-size: 0.9rem;
-      color: #7a93c8;
-      line-height: 1.6;
+      margin: 0;
+      color: #5a6a8a;
+      font-size: 0.88rem;
+      max-width: 420px;
+      line-height: 1.5;
+    }
+
+    .security-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30, 127, 232, .1);
+      color: #0a4fa8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
     }
 
     .hr-security__grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .hr-security__item {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
+      background: #fff;
+      border: 1px solid rgba(15, 27, 53, .08);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+
+    .hr-security__item:hover {
+      border-color: rgba(30, 127, 232, .28);
+      box-shadow: 0 6px 18px rgba(30, 127, 232, .08);
+      transform: translateY(-2px);
     }
 
     .hr-security__item-icon {
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      background: rgba(30, 127, 232, .2);
+      background: rgba(30, 127, 232, .1);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #1e7fe8;
-      flex-shrink: 0;
+      margin-bottom: 12px;
     }
 
     .hr-security__item h4 {
-      font-size: 0.85rem;
       font-weight: 700;
-      color: #fff;
-      margin-bottom: 3px;
+      font-size: 0.84rem;
+      color: #0f1b35;
+      margin: 0 0 4px;
+      line-height: 1.3;
     }
 
     .hr-security__item p {
-      font-size: 0.8rem;
-      color: #9fb0d3;
-      line-height: 1.55;
+      font-size: 0.78rem;
+      color: #6b7a99;
+      margin: 0;
+      line-height: 1.5;
     }
 
     @media (max-width: 900px) {
@@ -306,12 +334,13 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .hr-cols {
+      .hr-grid-four {
         grid-template-columns: 1fr;
+        gap: 24px;
       }
 
       .hr-security__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -320,8 +349,12 @@
         grid-template-columns: 1fr 1fr;
       }
 
-      .hr-security {
-        padding: 32px 20px;
+      .hr-security__header {
+        flex-direction: column;
+      }
+
+      .hr-security__grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -642,20 +675,20 @@
       <div class="hr-header fade-up">
         <span class="eyebrow">Platform Extension</span>
         <h2>Built-In HR Module</h2>
-        <p>A self-contained HR system inside the same workflow app — employee self-service on one side, full
-          administrative control on the other, covering leave, payroll, attendance, statutory compliance, and
-          reimbursements.</p>
+        <p>A fully integrated HR system inside the same workflow app, structured into four core operational domains:
+          Workforce, Payroll, Compliance, and Analytics. Automate Leave, Attendance, Salary structures, statutory
+          compliance (Form 22), and reimbursement workflows seamlessly.</p>
       </div>
 
       <!-- Stats -->
       <div class="hr-stats fade-up">
         <div class="hr-stat">
-          <div class="hr-stat__num">8</div>
-          <div class="hr-stat__label">Employee Self-Service Tools</div>
+          <div class="hr-stat__num">4</div>
+          <div class="hr-stat__label">Core Functional Domains</div>
         </div>
         <div class="hr-stat">
-          <div class="hr-stat__num">11</div>
-          <div class="hr-stat__label">Admin Management Tools</div>
+          <div class="hr-stat__num">16</div>
+          <div class="hr-stat__label">Key Capabilities</div>
         </div>
         <div class="hr-stat">
           <div class="hr-stat__num">33</div>
@@ -667,324 +700,308 @@
         </div>
       </div>
 
-      <!-- Employee + Admin cols -->
-      <div class="hr-cols fade-up">
+      <!-- HR Module 4-Container Grid -->
+      <div class="hr-grid-four fade-up">
 
-        <!-- Employee Side -->
-        <div>
-          <div class="hr-col-head">
-            <div class="hr-col-head__icon">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        <!-- Container 1: Workforce Management -->
+        <div class="hr-card-new">
+          <div class="hr-card-new__header">
+            <div class="hr-card-new__icon">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" viewBox="0 0 24 24">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </div>
-            <div>
-              <h3>Employee Self-Service</h3>
-              <span>Scoped to each employee's own records</span>
+            <div class="hr-card-new__title">
+              <h3>Workforce Management</h3>
+              <span>Employee Visibility & Administration</span>
             </div>
           </div>
-          <div class="hr-feature-list" id="employee-feature-list">
-            <div class="hr-feature">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Leave Management</h4>
-                <p>Request leave from company-defined types plus Loss of Pay and Half Day. Shows live balance per type
-                  and tracks approval status through to decision.</p>
-              </div>
-            </div>
-            <div class="hr-feature">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Reimbursement Vouchers</h4>
-                <p>Submit expense claims with voucher &amp; payment date, debit account, payee, and multiple line items.
-                  Total and amount-in-words calculated automatically.</p>
-              </div>
-            </div>
-            <div class="hr-feature">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>My Payslips</h4>
-                <p>View and download every published monthly payslip as a PDF, generated the moment the employer
-                  finalizes payroll.</p>
-              </div>
-            </div>
-            <div class="hr-feature">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>My Attendance</h4>
-                <p>Day-by-day login/logout session history and worked-time totals, rolled up by month.</p>
-              </div>
-            </div>
-            <!-- extras (hidden by default) -->
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>HR Details</h4>
-                <p>Read-only view of the employee's own official record — employee ID, designation, department, date of
-                  joining, and contact details.</p>
-              </div>
-            </div>
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Documents</h4>
-                <p>Company-wide policy documents and files assigned directly to the employee, available to view and
-                  download in one place.</p>
-              </div>
-            </div>
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Activity Feed</h4>
-                <p>A single timeline of the employee's own leave decisions, reimbursement outcomes, and payslip
-                  publications.</p>
-              </div>
-            </div>
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Password &amp; Profile</h4>
-                <p>Self-service password reset — no admin ticket required.</p>
-              </div>
-            </div>
+          <div class="hr-card-new__summary">
+            Build a connected, organized workforce with complete employee visibility. Simplify employee administration
+            through a centralized workforce management system. Maintain accurate employee records, manage organizational
+            structure, configure leave policies, monitor attendance in real time, and ensure every HR process operates
+            from a single source of truth.
           </div>
-          <button class="hr-toggle" type="button" data-target="employee-feature-list">
-            <svg class="hr-toggle__icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+          <button class="capabilities-toggle-btn" type="button">
+            <span>View Key Capabilities</span>
+            <svg class="chevron-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
               stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <polyline points="6 9 12 15 18 9" />
             </svg>
-            <span class="hr-toggle__text-more">Show 4 more features</span>
-            <span class="hr-toggle__text-less">Show fewer features</span>
           </button>
+          <div class="hr-card-new__capabilities">
+            <div class="hr-card-new__capabilities-title">Key Capabilities</div>
+            <div class="hr-card-new__list">
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Centralized Employee Profiles</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Leave Configuration & Approval Workflow</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Attendance Tracking & Live Monitoring</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Holiday Calendar & Weekly Off Management</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Admin Side -->
-        <div>
-          <div class="hr-col-head">
-            <div class="hr-col-head__icon">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        <!-- Container 2: Financial Management -->
+        <div class="hr-card-new">
+          <div class="hr-card-new__header">
+            <div class="hr-card-new__icon">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" viewBox="0 0 24 24">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
               </svg>
             </div>
-            <div>
-              <h3>Management Console</h3>
-              <span>Full payroll, approvals &amp; compliance control</span>
+            <div class="hr-card-new__title">
+              <h3>Financial Management</h3>
+              <span>Intelligent Payroll Automation</span>
             </div>
           </div>
-          <div class="hr-feature-list" id="admin-feature-list">
-            <div class="hr-feature">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Employee Profiles</h4>
-                <p>Create and maintain the employee master record (role, designation, department, joining date, contact
-                  info) as the single source of truth the rest of the module reads from.</p>
-              </div>
-            </div>
-            <div class="hr-feature">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Salary Structures</h4>
-                <p>Define earning components per employee, feeding a formula-driven payroll engine shared by payslips,
-                  the salary register, and Form 22.</p>
-              </div>
-            </div>
-            <div class="hr-feature">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Leave Types &amp; Approvals</h4>
-                <p>Configure company leave types and annual allotments; approve/reject employee requests with automatic
-                  balance deduction, including holiday- and weekly-off-aware handling.</p>
-              </div>
-            </div>
-            <div class="hr-feature">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Payslip Generation</h4>
-                <p>Bulk-generate monthly payslips from attendance, leave, and salary data. Draft → Finalize (locks
-                  numbers) → Publish (goes live to employee).</p>
-              </div>
-            </div>
-            <!-- extras (hidden by default) -->
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Holiday Calendar &amp; Weekly Off</h4>
-                <p>Set the annual holiday list and weekly-off pattern once — every attendance, payslip, and statutory
-                  calculation reads from it.</p>
-              </div>
-            </div>
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Salary Statement Export</h4>
-                <p>One-click Excel register of every employee's monthly payroll, ready for accounting.</p>
-              </div>
-            </div>
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Form 22 — Statutory Compliance</h4>
-                <p>The Karnataka Muster Roll cum Register of Wages, auto-assembled as a print-ready PDF — one page per
-                  employee — for all staff or a chosen selection.</p>
-              </div>
-            </div>
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Reimbursement Approvals</h4>
-                <p>Review, approve or reject employee vouchers, and mark them paid once processed.</p>
-              </div>
-            </div>
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Company Documents</h4>
-                <p>Upload and manage documents targeted to a single employee or shared company-wide.</p>
-              </div>
-            </div>
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Attendance &amp; Live Monitoring</h4>
-                <p>Real-time view of who's currently active, idle-time detection, daily/weekly work totals, and streaks
-                  for consecutive full workdays.</p>
-              </div>
-            </div>
-            <div class="hr-feature hr-feature--extra">
-              <div class="hr-feature__dot"></div>
-              <div class="hr-feature__body">
-                <h4>Consolidated Reports</h4>
-                <p>Cross-workflow view of who did what across every business line, with today / 7-day / month / custom
-                  date filtering.</p>
-              </div>
-            </div>
+          <div class="hr-card-new__summary">
+            Run payroll with confidence using intelligent automation. Automate salary processing from start to finish
+            with configurable salary structures, accurate payroll calculations, reimbursement management, and
+            streamlined payroll publishing. Reduce manual effort while ensuring timely and error-free salary processing.
           </div>
-          <button class="hr-toggle" type="button" data-target="admin-feature-list">
-            <svg class="hr-toggle__icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+          <button class="capabilities-toggle-btn" type="button">
+            <span>View Key Capabilities</span>
+            <svg class="chevron-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
               stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <polyline points="6 9 12 15 18 9" />
             </svg>
-            <span class="hr-toggle__text-more">Show 7 more features</span>
-            <span class="hr-toggle__text-less">Show fewer features</span>
           </button>
+          <div class="hr-card-new__capabilities">
+            <div class="hr-card-new__capabilities-title">Key Capabilities</div>
+            <div class="hr-card-new__list">
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Flexible Salary Structures</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Automated Payroll Processing</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Reimbursement Approval Workflow</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Salary Register & Payroll Exports</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Container 3: Compliance & Document Management -->
+        <div class="hr-card-new">
+          <div class="hr-card-new__header">
+            <div class="hr-card-new__icon">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 11 2 2 4-4" />
+              </svg>
+            </div>
+            <div class="hr-card-new__title">
+              <h3>Compliance & Document Management</h3>
+              <span>Statutory Compliance & Security</span>
+            </div>
+          </div>
+          <div class="hr-card-new__summary">
+            Stay compliant while keeping every important document secure and accessible. Manage statutory compliance and
+            company documentation from a single platform. Generate government-compliant reports, distribute employee
+            documents securely, and maintain organized records that are always audit-ready.
+          </div>
+          <button class="capabilities-toggle-btn" type="button">
+            <span>View Key Capabilities</span>
+            <svg class="chevron-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="hr-card-new__capabilities">
+            <div class="hr-card-new__capabilities-title">Key Capabilities</div>
+            <div class="hr-card-new__list">
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Statutory Form Generation</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Company & Employee Documents</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Secure File Distribution</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Audit-Ready Record Management</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Container 4: Analytics & Operational Insights -->
+        <div class="hr-card-new">
+          <div class="hr-card-new__header">
+            <div class="hr-card-new__icon">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" viewBox="0 0 24 24">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </div>
+            <div class="hr-card-new__title">
+              <h3>Analytics & Operational Insights</h3>
+              <span>Real-Time Analytics & Reporting</span>
+            </div>
+          </div>
+          <div class="hr-card-new__summary">
+            Transform HR data into meaningful business decisions. Gain complete visibility into workforce performance
+            with real-time dashboards, operational reports, payroll insights, attendance trends, and approval tracking.
+            Monitor organizational activities through powerful analytics designed for better decision-making.
+          </div>
+          <button class="capabilities-toggle-btn" type="button">
+            <span>View Key Capabilities</span>
+            <svg class="chevron-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="hr-card-new__capabilities">
+            <div class="hr-card-new__capabilities-title">Key Capabilities</div>
+            <div class="hr-card-new__list">
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Workforce Analytics</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Payroll & Attendance Reports</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Approval & Activity Tracking</span>
+              </div>
+              <div class="hr-card-new__item">
+                <div class="hr-card-new__bullet"></div>
+                <span>Custom Date-Based Reporting</span>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
 
-      <!-- Security -->
-      <div class="hr-security fade-up">
-        <div class="hr-security__inner">
-          <div class="hr-security__header">
-            <h3>Security Posture</h3>
-            <p>Every item below is enforced on the server — not just hidden in the interface.</p>
+      <!-- Security — flat white card-grid, matches preview -->
+      <div class="hr-security__header fade-up">
+        <div>
+          <h3>Security Posture</h3>
+          <p>Enforced at the API layer — not just hidden in the interface.</p>
+        </div>
+        <span class="security-badge">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Server-Enforced
+        </span>
+      </div>
+      <div class="hr-security__grid fade-up">
+        <div class="hr-security__item">
+          <div class="hr-security__item-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
           </div>
-          <div class="hr-security__grid">
-            <div class="hr-security__item">
-              <div class="hr-security__item-icon">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <rect x="3" y="11" width="18" height="11" rx="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg>
-              </div>
-              <div>
-                <h4>Login Required, Everywhere</h4>
-                <p>Every HR endpoint checks for a valid signed session token before doing anything. No route returns
-                  employee data to an unauthenticated request.</p>
-              </div>
-            </div>
-            <div class="hr-security__item">
-              <div class="hr-security__item-icon">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </div>
-              <div>
-                <h4>Passwords Hashed, Never Exposed</h4>
-                <p>Stored with industry-standard hashing, never returned in any API response including the admin's
-                  user-directory endpoint.</p>
-              </div>
-            </div>
-            <div class="hr-security__item">
-              <div class="hr-security__item-icon">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <div>
-                <h4>Role-Based Access Control</h4>
-                <p>Payroll, approvals, statutory exports, and employee-record edits are restricted to management on the
-                  server itself — not just hidden buttons.</p>
-              </div>
-            </div>
-            <div class="hr-security__item">
-              <div class="hr-security__item-icon">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 8v4M12 16h.01" />
-                </svg>
-              </div>
-              <div>
-                <h4>Employee Data is Self-Scoped</h4>
-                <p>My payslips, my attendance, my leave always resolve from the caller's own verified identity — one
-                  employee cannot view another's records.</p>
-              </div>
-            </div>
-            <div class="hr-security__item">
-              <div class="hr-security__item-icon">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-                </svg>
-              </div>
-              <div>
-                <h4>Brute-Force Protection</h4>
-                <p>Login and password-reset are rate-limited to prevent automated credential attacks.</p>
-              </div>
-            </div>
-            <div class="hr-security__item">
-              <div class="hr-security__item-icon">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M9 11l3 3L22 4" />
-                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-                </svg>
-              </div>
-              <div>
-                <h4>Gated Statutory Exports</h4>
-                <p>Payroll registers and Form 22 filings are downloadable only by an authenticated Super Admin session,
-                  never a public link.</p>
-              </div>
-            </div>
-            <div class="hr-security__item">
-              <div class="hr-security__item-icon">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-                </svg>
-              </div>
-              <div>
-                <h4>Locked-Down Origins</h4>
-                <p>The API only answers requests from SARN's own deployed application, not arbitrary third-party sites.
-                </p>
-              </div>
-            </div>
-            <div class="hr-security__item">
-              <div class="hr-security__item-icon">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <polyline points="9 11 12 14 22 4" />
-                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-                </svg>
-              </div>
-              <div>
-                <h4>Minimal Sensitive Data</h4>
-                <p>Bank details, PAN, UAN, and ESI numbers are not collected or stored; reimbursement receipt images are
-                  not retained after review.</p>
-              </div>
-            </div>
+          <h4>Login required, everywhere</h4>
+          <p>Every endpoint validates a signed session token.</p>
+        </div>
+        <div class="hr-security__item">
+          <div class="hr-security__item-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
           </div>
+          <h4>Passwords hashed</h4>
+          <p>Industry-standard hashing; never returned in responses.</p>
+        </div>
+        <div class="hr-security__item">
+          <div class="hr-security__item-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h4>Role-based access</h4>
+          <p>Admin actions enforced server-side, not hidden UI.</p>
+        </div>
+        <div class="hr-security__item">
+          <div class="hr-security__item-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <h4>Self-scoped data</h4>
+          <p>Records resolve only from the caller's own identity.</p>
+        </div>
+        <div class="hr-security__item">
+          <div class="hr-security__item-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </div>
+          <h4>Brute-force protection</h4>
+          <p>Login and reset routes are rate-limited.</p>
+        </div>
+        <div class="hr-security__item">
+          <div class="hr-security__item-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <h4>Gated statutory exports</h4>
+          <p>Payroll and Form 22 downloads require admin auth.</p>
+        </div>
+        <div class="hr-security__item">
+          <div class="hr-security__item-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+            </svg>
+          </div>
+          <h4>Locked-down origins</h4>
+          <p>API only responds to SARN's deployed domains.</p>
+        </div>
+        <div class="hr-security__item">
+          <div class="hr-security__item-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="9 11 12 14 22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <h4>Minimal sensitive data</h4>
+          <p>No bank, PAN, or UAN storage; receipts purged after review.</p>
         </div>
       </div>
 
@@ -1063,6 +1080,7 @@
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
           <a href="projects.html">Projects</a>
+          <a href="terms.html">Terms & Conditions</a>
           <a href="contact.html">Contact</a>
         </div>
         <div class="footer__column">
@@ -1077,19 +1095,23 @@
             rel="noopener">LinkedIn</a>
         </div>
       </div>
-      <div class="footer__bottom">© 2026 SARN TECHNOLOGIES. All rights reserved.</div>
+      <div class="footer__bottom">© 2026 SARN TECHNOLOGIES. All rights reserved. | <a href="terms.html" style="color:inherit;text-decoration:underline;">Terms & Conditions</a></div>
     </div>
   </footer>
 
   <script src="main.js"></script>
   <script>
-    // Toggle extra HR feature items (Show more / Show fewer)
-    document.querySelectorAll('.hr-toggle').forEach(function (btn) {
+    document.querySelectorAll('.capabilities-toggle-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var list = document.getElementById(btn.getAttribute('data-target'));
-        if (!list) return;
-        var expanded = list.classList.toggle('is-expanded');
-        btn.classList.toggle('is-expanded', expanded);
+        var card = btn.closest('.hr-card-new');
+        var capabilities = card.querySelector('.hr-card-new__capabilities');
+        var isExpanded = capabilities.classList.toggle('is-expanded');
+        btn.classList.toggle('is-active', isExpanded);
+
+        var textNode = btn.querySelector('span');
+        if (textNode) {
+          textNode.textContent = isExpanded ? 'Hide Key Capabilities' : 'View Key Capabilities';
+        }
       });
     });
   </script>
